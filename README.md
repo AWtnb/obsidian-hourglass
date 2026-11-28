@@ -50,6 +50,13 @@ Night:
 ```
 
 ## Installation
+Run [install.ps1](install.ps1) with vault folder path as an argument.
+
+```cmd
+powershell -nop .\install.ps1 C:\Users\awtnb\Obsidian\Diary
+```
+
+### Manual install
 
 Copy `main.js`, `manifest.json`, and `styles.css` into `<vault>/.obsidian/plugins/hourglass/`, then enable the plugin in Settings.
 
