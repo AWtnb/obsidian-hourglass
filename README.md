@@ -72,18 +72,6 @@ pnpm dev
 
 Then on Obsidian, choose `Open folder as vault` and select `hourglass-test-vault`.
 
-### Use an existing vault
-
-Run the commands below in the vault root directory.
-
-```cmd
-mkdir .obsidian\plugins
-cd .obsidian\plugins
-git clone https://github.com/AWtnb/obsidian-hourglass hourglass
-cd hourglass
-pnpm install
-pnpm dev
-```
 
 ### Enable the plugin
 
