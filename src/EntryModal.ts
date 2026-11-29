@@ -1,6 +1,6 @@
-import { App, ButtonComponent, Modal, Setting } from 'obsidian';
+import { App, ButtonComponent, DropdownComponent, Modal } from 'obsidian';
 
-/** Modal with a text area and an hour dropdown that starts unselected. */
+/** Modal with a full-width text area and a footer row of hour dropdown and save button. */
 export class EntryModal extends Modal {
 	private text = '';
 	private hour: number | null = null;
@@ -19,40 +19,39 @@ export class EntryModal extends Modal {
 	}
 
 	onOpen(): void {
-		this.setTitle('New entry');
+		this.setTitle('Event');
 
-		new Setting(this.contentEl).addTextArea((area) => {
-			area.inputEl.rows = 6;
-			area.inputEl.addClass('entry-textarea');
-			area.onChange((value) => {
-				this.text = value;
-			});
-			area.inputEl.focus();
+		const area = this.contentEl.createEl('textarea', {
+			cls: 'hourglass-textarea',
 		});
-
-		new Setting(this.contentEl).addDropdown((dropdown) => {
-			dropdown.addOption('', 'Select hour');
-			for (let hour = 0; hour < 24; hour++) {
-				dropdown.addOption(String(hour), `${hour}:00`);
-			}
-			dropdown.setValue('');
-			dropdown.onChange((value) => {
-				this.hour = value === '' ? null : Number(value);
-				this.updateSaveState();
-			});
+		area.rows = 8;
+		area.addEventListener('input', () => {
+			this.text = area.value;
 		});
+		area.focus();
 
-		new Setting(this.contentEl).addButton((button) => {
-			this.saveButton = button;
-			button
-				.setButtonText('Save')
-				.setCta()
-				.onClick(() => {
-					if (this.hour === null) return;
-					this.close();
-					this.onSubmit(this.hour, this.text);
-				});
+		const footer = this.contentEl.createDiv({ cls: 'hourglass-footer' });
+
+		const dropdown = new DropdownComponent(footer);
+		dropdown.addOption('', 'Select hour');
+		for (let hour = 0; hour < 24; hour++) {
+			dropdown.addOption(String(hour), `${hour}:00`);
+		}
+		dropdown.setValue('');
+		dropdown.onChange((value) => {
+			this.hour = value === '' ? null : Number(value);
 			this.updateSaveState();
 		});
+
+		this.saveButton = new ButtonComponent(footer);
+		this.saveButton
+			.setButtonText('Save')
+			.setCta()
+			.onClick(() => {
+				if (this.hour === null) return;
+				this.close();
+				this.onSubmit(this.hour, this.text);
+			});
+		this.updateSaveState();
 	}
 }
