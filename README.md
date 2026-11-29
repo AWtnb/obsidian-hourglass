@@ -83,3 +83,14 @@ Then on Obsidian, choose `Open folder as vault` and select `hourglass-test-vault
 ### Enable the plugin
 
 On Obsidian, turn off `Restricted mode` in `Community plugins` setting, then run the `Reload app without saving` command. `Hourglass` should appear in the `Community plugins` list.
+
+
+---
+
+- Generated from [obsidian-sample-plugin](https://github.com/obsidianmd/obsidian-sample-plugin)
+- [API Documentation](https://github.com/obsidianmd/obsidian-api)
+- [Mobile development](https://docs.obsidian.md/Plugins/Getting+started/Mobile+development)
+
+    ```JavaScript
+    this.app.emulateMobile(!this.app.isMobile);
+    ```
