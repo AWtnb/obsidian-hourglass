@@ -7,12 +7,6 @@ const headingOf = (hour: number): string => {
 
 type Parts = { before: string[]; entries: string[][]; after: string[] };
 
-/** Convert HH:MM text to minutes from midnight. */
-const toMinutes = (time: string): number => {
-	const [hour, minute] = time.split(':');
-	return Number(hour) * 60 + Number(minute);
-};
-
 /** Get the start minutes of an entry from its heading line. */
 const startOf = (entry: string[]): number => {
 	const match = HEADING.exec(entry[0] ?? '');
