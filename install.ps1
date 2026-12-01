@@ -15,10 +15,8 @@ function Copy-PluginFiles {
 }
 
 try {
-    Get-Command npm -ErrorAction stop > $null
-    npm install
     if ($LASTEXITCODE -eq 0) {
-        npm run build
+        pnpm build
         if ($LASTEXITCODE -eq 0) {
             Copy-PluginFiles -vaultDir $args[0]
         }
