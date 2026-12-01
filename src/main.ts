@@ -1,5 +1,4 @@
 import { Plugin } from 'obsidian';
-import { getOrCreateDailyNote } from './dailyNote';
 import { addEntry, formatEntry } from './entries';
 import { EntryModal } from './EntryModal';
 import {
@@ -33,13 +32,15 @@ export default class HourglassPlugin extends Plugin {
 		await this.saveData(this.settings);
 	}
 
-	/** Open the entry modal and write the result into today's note. */
+	/** Open the entry modal and write the result into the active note. Do nothing when no note is open. */
 	private async openModal(): Promise<void> {
-		const now = window.moment();
+		const file = this.app.workspace.getActiveFile();
+		if (!file) return;
+		if (file.extension !== 'md') return;
+
 		const tags = await loadTags(this.app, this.settings.tagNotePath);
 		new EntryModal(this.app, tags, async (hour, text, tag) => {
 			if (text.trim() === '') return;
-			const file = await getOrCreateDailyNote(this.app, '', now);
 			await this.app.vault.process(file, (body) =>
 				addEntry(body, hour, formatEntry(tag, text)),
 			);
