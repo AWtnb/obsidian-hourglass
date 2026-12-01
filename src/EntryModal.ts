@@ -1,14 +1,16 @@
 import { App, ButtonComponent, DropdownComponent, Modal } from 'obsidian';
 
-/** Modal with a full-width text area and a footer row of hour dropdown and save button. */
+/** Modal with a full-width text area and a footer row of tag dropdown, hour dropdown and save button. */
 export class EntryModal extends Modal {
 	private text = '';
 	private hour: number | null = null;
+	private tag = '';
 	private saveButton: ButtonComponent | null = null;
 
 	constructor(
 		app: App,
-		private onSubmit: (hour: number, text: string) => void,
+		private tags: string[],
+		private onSubmit: (hour: number, text: string, tag: string) => void,
 	) {
 		super(app);
 	}
@@ -32,6 +34,16 @@ export class EntryModal extends Modal {
 
 		const footer = this.contentEl.createDiv({ cls: 'hourglass-footer' });
 
+		const tagDropdown = new DropdownComponent(footer);
+		tagDropdown.addOption('', 'No tag');
+		for (const tag of this.tags) {
+			tagDropdown.addOption(tag, `#${tag}`);
+		}
+		tagDropdown.setValue('');
+		tagDropdown.onChange((value) => {
+			this.tag = value;
+		});
+
 		const dropdown = new DropdownComponent(footer);
 		dropdown.addOption('', 'Select hour');
 		for (let hour = 0; hour < 24; hour++) {
@@ -50,7 +62,7 @@ export class EntryModal extends Modal {
 			.onClick(() => {
 				if (this.hour === null) return;
 				this.close();
-				this.onSubmit(this.hour, this.text);
+				this.onSubmit(this.hour, this.text, this.tag);
 			});
 		this.updateSaveState();
 	}
