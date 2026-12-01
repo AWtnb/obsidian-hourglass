@@ -7,7 +7,7 @@ function Copy-PluginFiles {
         return
     }
 
-    $extensionDir = $vaultDir | Join-Path -ChildPath ".obsidian\plugins\obsidian-yonda"
+    $extensionDir = $vaultDir | Join-Path -ChildPath ".obsidian\plugins\hourglass"
     if (-not (Test-Path $extensionDir -PathType Container)) {
         New-Item $extensionDir -ItemType Directory
     }
@@ -15,11 +15,9 @@ function Copy-PluginFiles {
 }
 
 try {
+    pnpm build
     if ($LASTEXITCODE -eq 0) {
-        pnpm build
-        if ($LASTEXITCODE -eq 0) {
-            Copy-PluginFiles -vaultDir $args[0]
-        }
+        Copy-PluginFiles -vaultDir $args[0]
     }
 }
 catch {

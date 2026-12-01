@@ -82,7 +82,7 @@ export const addEntry = (body: string, hour: number, text: string): string => {
 		const merged = trimEnd(entries[sameIndex] ?? []);
 		entries[sameIndex] = [...merged, ...text.split('\n')];
 	} else {
-		const created = [headingOf(hour), '', ...text.split('\n')];
+		const created = [headingOf(hour), ...text.split('\n')];
 		const index = entries.findIndex(
 			(entry) => startMinutes < startOf(entry),
 		);
