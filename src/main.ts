@@ -8,6 +8,8 @@ import {
 } from './settings';
 import { loadTags } from './tags';
 
+const ICON = 'calendar-clock';
+
 export default class HourglassPlugin extends Plugin {
 	settings: HourglassSettings = { ...DEFAULT_SETTINGS };
 
@@ -17,9 +19,10 @@ export default class HourglassPlugin extends Plugin {
 		this.addCommand({
 			id: 'add-diary-entry',
 			name: 'Add diary entry',
+			icon: ICON,
 			callback: () => this.openModal(),
 		});
-		this.addRibbonIcon('pencil', 'Add diary entry', () => this.openModal());
+		this.addRibbonIcon(ICON, 'Add diary entry', () => this.openModal());
 	}
 
 	/** Load the saved settings, falling back to the defaults. */
