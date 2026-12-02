@@ -3,7 +3,7 @@ import { App, ButtonComponent, DropdownComponent, Modal } from 'obsidian';
 /** Modal with a full-width text area and a footer row of tag dropdown, hour dropdown and save button. */
 export class EntryModal extends Modal {
 	private text = '';
-	private hour: number | null = null;
+	private hour: number | null = new Date().getHours();
 	private tag = '';
 	private saveButton: ButtonComponent | null = null;
 
@@ -49,7 +49,7 @@ export class EntryModal extends Modal {
 		for (let hour = 0; hour < 24; hour++) {
 			dropdown.addOption(String(hour), `${hour}:00`);
 		}
-		dropdown.setValue('');
+		dropdown.setValue(String(this.hour));
 		dropdown.onChange((value) => {
 			this.hour = value === '' ? null : Number(value);
 			this.updateSaveState();
