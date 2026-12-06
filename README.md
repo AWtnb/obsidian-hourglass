@@ -19,7 +19,7 @@ Entries are written under an hour heading:
 ```md
 ## 11:00-
 
-- What happened.
+What happened.
 ```
 
 - An entry starts at an hour heading and continues until just before the next heading.
@@ -29,32 +29,23 @@ Entries are written under an hour heading:
 
 Entries are written under an hour heading:
 
-```md
-## 11:00-
-
-- What happened.
-```
-
-- An entry starts at an hour heading and continues until just before the next heading.
-  Blank lines inside an entry have no special meaning.
-- If the hour heading already exists, the text is appended to the end of that entry.
-- Otherwise, a new heading is inserted in time order.
-
 ### Tags
 
-Text is always added as a list item. When a tag is selected, it is placed right after the list marker.
+ When a tag is selected, it is placed to the head of line.
 
 | Selection | Written as |
 | --- | --- |
-| `meal` | `- #meal Had curry.` |
-| No tag | `- Had curry.` |
+| `meal` | `#meal Had curry.` |
+| No tag | `Had curry.` |
 
 ```md
 ## 18:00-
 
-- First list item
-- #meal Had curry.
-- #meal Had salad.
+First list item
+
+#meal Had curry.
+
+#meal Had salad.
 ```
 
 Only the first line of multi-line text gets the list marker and the tag.
@@ -65,8 +56,8 @@ Only the first line of multi-line text gets the list marker and the tag.
 | --- | --- |
 | Tag note | A note that lists one tag per line. |
 
-- The note is resolved in the same way as a link, so the extension and the folder can be omitted (e.g. `Tags`).
-  If several notes share the same name, include the folder (e.g. `folder/Tags`).
+- The note is resolved in the same way as a link, so the extension and the folder can be omitted (e.g. `_tags`).
+  If several notes share the same name, include the folder (e.g. `folder/_tags`).
 - A leading `#` on each line is optional. Tags cannot contain spaces.
 - The note is read every time the modal is opened, so edits take effect without reloading.
 
@@ -84,16 +75,14 @@ tags:
 
 ## 09:00-
 
-- Breakfast.
+Breakfast.
 
 ## 11:00-
 
-- Walked to the station.
+Walked to the station.
 
 ---
-Morning:
-Noon:
-Night:
+Some footnotes
 ```
 
 ## Installation

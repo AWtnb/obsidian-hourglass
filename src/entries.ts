@@ -97,8 +97,7 @@ export const addEntry = (body: string, hour: number, text: string): string => {
 	return [...withBlank(before), ...middle, ...after].join('\n');
 };
 
-/** Prefix the text with the tag, or with a list marker when no tag is given. */
 export const formatEntry = (tag: string, text: string): string => {
-	const t = tag !== '' ? `#${tag} ` : '';
-	return `- ${t}${text.trim()}`;
+	const prefix = tag !== '' ? `#${tag} ` : '';
+	return `\n${prefix}${text.trim()}`;
 };
