@@ -1,4 +1,4 @@
-import { Plugin } from 'obsidian';
+import { MarkdownView, Plugin, TFile } from 'obsidian';
 import { addEntry, formatEntry } from './entries';
 import { EntryModal } from './EntryModal';
 import {
@@ -34,7 +34,6 @@ export default class HourglassPlugin extends Plugin {
 	async saveSettings(): Promise<void> {
 		await this.saveData(this.settings);
 	}
-
 	/** Open the entry modal and write the result into the active note. Do nothing when no note is open. */
 	private async openModal(): Promise<void> {
 		const file = this.app.workspace.getActiveFile();
@@ -44,9 +43,34 @@ export default class HourglassPlugin extends Plugin {
 		const tags = await loadTags(this.app, this.settings.tagNotePath);
 		new EntryModal(this.app, tags, async (hour, text, tag) => {
 			if (text.trim() === '') return;
-			await this.app.vault.process(file, (body) =>
-				addEntry(body, hour, formatEntry(tag, text)),
+
+			const entry = formatEntry(tag, text);
+			if (this.addViaEditor(file, hour, entry)) return;
+
+			await this.app.vault.process(
+				file,
+				(body) => addEntry(body, hour, entry).body,
 			);
 		}).open();
+	}
+
+	/**
+	 * Add the entry through the active editor and move the cursor to the end of the entry heading.
+	 * Return false when the file is not shown in the active editor.
+	 */
+	private addViaEditor(file: TFile, hour: number, entry: string): boolean {
+		const view = this.app.workspace.getActiveViewOfType(MarkdownView);
+		if (!view) return false;
+		if (view.file !== file) return false;
+
+		const editor = view.editor;
+		const result = addEntry(editor.getValue(), hour, entry);
+		editor.setValue(result.body);
+		editor.setCursor({
+			line: result.line,
+			ch: editor.getLine(result.line).length,
+		});
+		editor.focus();
+		return true;
 	}
 }

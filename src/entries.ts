@@ -70,31 +70,49 @@ const withBlank = (before: string[]): string[] => {
 	return [...before, ''];
 };
 
-/** Add an entry to the note: append when the hour matches, else insert by time. */
-export const addEntry = (body: string, hour: number, text: string): string => {
+type AddResult = { body: string; line: number };
+
+/** Add an entry to the note: append when the hour matches, else insert by time. Return the new body and the line index of the last added line. */
+export const addEntry = (
+	body: string,
+	hour: number,
+	text: string,
+): AddResult => {
 	const { before, entries, after } = parse(body);
 	const startMinutes = hour * 60;
+	const textLines = text.split('\n');
 
-	const sameIndex = entries.findIndex(
-		(entry) => startOf(entry) === startMinutes,
-	);
-	if (sameIndex !== -1) {
-		const merged = trimEnd(entries[sameIndex] ?? []);
-		entries[sameIndex] = [...merged, ...text.split('\n')];
+	let target = entries.findIndex((entry) => startOf(entry) === startMinutes);
+	if (target !== -1) {
+		const merged = trimEnd(entries[target] ?? []);
+		entries[target] = [...merged, ...textLines];
 	} else {
-		const created = [headingOf(hour), ...text.split('\n')];
+		const created = [headingOf(hour), ...textLines];
 		const index = entries.findIndex(
 			(entry) => startMinutes < startOf(entry),
 		);
 		if (index === -1) {
+			target = entries.length;
 			entries.push(created);
 		} else {
+			target = index;
 			entries.splice(index, 0, created);
 		}
 	}
 
+	const head = withBlank(before);
 	const middle = entries.flatMap((entry) => normalize(entry));
-	return [...withBlank(before), ...middle, ...after].join('\n');
+
+	// The added text is always the tail of the target entry
+	const preceding = entries
+		.slice(0, target)
+		.flatMap((entry) => normalize(entry)).length;
+	const last = trimEnd(entries[target] ?? []).length - 1;
+
+	return {
+		body: [...head, ...middle, ...after].join('\n'),
+		line: head.length + preceding + last,
+	};
 };
 
 export const formatEntry = (tag: string, text: string): string => {
