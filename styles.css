@@ -4,10 +4,14 @@
 	resize: vertical;
 }
 
-.hourglass-footer {
+.hourglass-header {
 	display: flex;
-	justify-content: flex-end;
 	align-items: center;
-	gap: 8px;
-	margin-top: 12px;
+	gap: var(--size-4-2);
+	margin-bottom: var(--size-4-2);
+}
+
+/* Push the save button to the right end of the header */
+.hourglass-header > button {
+	margin-left: auto;
 }

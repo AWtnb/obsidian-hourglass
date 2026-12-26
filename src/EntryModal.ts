@@ -23,18 +23,9 @@ export class EntryModal extends Modal {
 	onOpen(): void {
 		this.setTitle('Event');
 
-		const area = this.contentEl.createEl('textarea', {
-			cls: 'hourglass-textarea',
-		});
-		area.rows = 8;
-		area.addEventListener('input', () => {
-			this.text = area.value;
-		});
-		area.focus();
+		const header = this.contentEl.createDiv({ cls: 'hourglass-header' });
 
-		const footer = this.contentEl.createDiv({ cls: 'hourglass-footer' });
-
-		const tagDropdown = new DropdownComponent(footer);
+		const tagDropdown = new DropdownComponent(header);
 		tagDropdown.addOption('', 'No tag');
 		for (const tag of this.tags) {
 			tagDropdown.addOption(tag, `#${tag}`);
@@ -44,7 +35,7 @@ export class EntryModal extends Modal {
 			this.tag = value;
 		});
 
-		const dropdown = new DropdownComponent(footer);
+		const dropdown = new DropdownComponent(header);
 		dropdown.addOption('', 'Select hour');
 		for (let hour = 0; hour < 24; hour++) {
 			dropdown.addOption(String(hour), `${hour}:00`);
@@ -55,7 +46,16 @@ export class EntryModal extends Modal {
 			this.updateSaveState();
 		});
 
-		this.saveButton = new ButtonComponent(footer);
+		const area = this.contentEl.createEl('textarea', {
+			cls: 'hourglass-textarea',
+		});
+		area.rows = 8;
+		area.addEventListener('input', () => {
+			this.text = area.value;
+		});
+		area.focus();
+
+		this.saveButton = new ButtonComponent(header);
 		this.saveButton
 			.setButtonText('Save')
 			.setCta()
