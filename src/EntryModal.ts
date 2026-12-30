@@ -3,16 +3,18 @@ import { App, ButtonComponent, DropdownComponent, Modal } from 'obsidian';
 /** Modal with a full-width text area and a footer row of tag dropdown, hour dropdown and save button. */
 export class EntryModal extends Modal {
 	private text = '';
-	private hour: number | null = new Date().getHours();
+	private hour: number | null;
 	private tag = '';
 	private saveButton: ButtonComponent | null = null;
 
 	constructor(
 		app: App,
 		private tags: string[],
+		defaultHour: number,
 		private onSubmit: (hour: number, text: string, tag: string) => void,
 	) {
 		super(app);
+		this.hour = defaultHour;
 	}
 
 	/** Enable the save button only when an hour is selected. */

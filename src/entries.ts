@@ -119,3 +119,17 @@ export const formatEntry = (tag: string, text: string): string => {
 	const prefix = tag !== '' ? `#${tag} ` : '';
 	return `\n${prefix}${text.trim()}`;
 };
+
+/** Find the start hour of the entry that contains the line. Return null when the line is outside the entries. */
+export const findHourAt = (body: string, line: number): number | null => {
+	const lines = body.split('\n');
+	const bodyStart = findBodyStart(lines);
+	const footerStart = findFooterStart(lines, bodyStart);
+	if (footerStart <= line) return null;
+
+	for (let i = line; bodyStart <= i; i--) {
+		const match = HEADING.exec(lines[i] ?? '');
+		if (match) return Number(match[1]);
+	}
+	return null;
+};
