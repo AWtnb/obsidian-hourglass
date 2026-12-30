@@ -22,9 +22,20 @@ export class EntryModal extends Modal {
 		this.saveButton?.setDisabled(this.hour === null);
 	}
 
+	/** Build the form. The textarea comes first in the DOM so that Tab moves from it to the header controls. */
 	onOpen(): void {
 		this.setTitle('Event');
+		this.contentEl.addClass('hourglass-content');
 
+		const area = this.contentEl.createEl('textarea', {
+			cls: 'hourglass-textarea',
+		});
+		area.rows = 8;
+		area.addEventListener('input', () => {
+			this.text = area.value;
+		});
+
+		// Shown above the textarea by CSS
 		const header = this.contentEl.createDiv({ cls: 'hourglass-header' });
 
 		const tagDropdown = new DropdownComponent(header);
@@ -37,25 +48,16 @@ export class EntryModal extends Modal {
 			this.tag = value;
 		});
 
-		const dropdown = new DropdownComponent(header);
-		dropdown.addOption('', 'Select hour');
+		const hourDropdown = new DropdownComponent(header);
+		hourDropdown.addOption('', 'Select hour');
 		for (let hour = 0; hour < 24; hour++) {
-			dropdown.addOption(String(hour), `${hour}:00`);
+			hourDropdown.addOption(String(hour), `${hour}:00`);
 		}
-		dropdown.setValue(String(this.hour));
-		dropdown.onChange((value) => {
+		hourDropdown.setValue(String(this.hour));
+		hourDropdown.onChange((value) => {
 			this.hour = value === '' ? null : Number(value);
 			this.updateSaveState();
 		});
-
-		const area = this.contentEl.createEl('textarea', {
-			cls: 'hourglass-textarea',
-		});
-		area.rows = 8;
-		area.addEventListener('input', () => {
-			this.text = area.value;
-		});
-		area.focus();
 
 		this.saveButton = new ButtonComponent(header);
 		this.saveButton
@@ -67,5 +69,7 @@ export class EntryModal extends Modal {
 				this.onSubmit(this.hour, this.text, this.tag);
 			});
 		this.updateSaveState();
+
+		area.focus();
 	}
 }

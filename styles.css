@@ -14,4 +14,18 @@
 /* Push the save button to the right end of the header */
 .hourglass-header > button {
 	margin-left: auto;
+	order: -1;
+}
+
+.hourglass-content {
+	display: flex;
+	flex-direction: column;
+}
+
+.hourglass-header {
+	order: -1; /* Show above the textarea while keeping it later in the tab order */
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-2);
+	margin-bottom: var(--size-4-2);
 }
